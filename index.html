@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563EB">
+    <title>Laporan Bulanan Iuran & Kas</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== TOP APP BAR ===== -->
+    <header class="app-header no-print">
+        <div class="app-header__inner">
+            <div class="app-header__logo" aria-hidden="true">
+                <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <div class="app-header__text">
+                <h1>Laporan Kas</h1>
+                <p>Iuran &amp; Kas Bulanan</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== KONTEN UTAMA (3 HALAMAN) ===== -->
+    <main class="app-main">
+
+        <!-- ===== HALAMAN: BERANDA ===== -->
+        <section id="page-beranda" class="app-page no-print active" data-page="beranda" aria-labelledby="pageBerandaTitle">
+            <div class="hero-card">
+                <div class="hero-card__icon" aria-hidden="true">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="hero-card__body">
+                    <p class="hero-card__greet" id="greetText">Selamat datang 👋</p>
+                    <h2 id="pageBerandaTitle">Laporan Iuran &amp; Kas</h2>
+                    <p class="hero-card__sub">Pilih nomor lot untuk menampilkan rekap iuran warga dan Kas Jeruk 2.</p>
+                </div>
+            </div>
+
+            <div class="card form-card">
+                <h3 class="card-title"><i class="fas fa-sliders-h" aria-hidden="true"></i> Kontrol Laporan</h3>
+
+                <div class="field">
+                    <label for="lotSelect">Nomor Lot (0–39)</label>
+                    <input type="number" id="lotSelect" min="0" max="39" step="1" placeholder="Contoh: 12" inputmode="numeric" autocomplete="off">
+                    <p class="field-hint">Masukkan nomor lot 0 sampai 39, lalu tekan tombol di bawah.</p>
+                </div>
+
+                <div class="btn-row">
+                    <button id="loadBtn" class="btn btn-primary" type="button">
+                        <i class="fas fa-chart-line" aria-hidden="true"></i> Tampilkan Laporan
+                    </button>
+                    <button id="printBtn" class="btn btn-accent" type="button">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <div id="error" class="error-message"></div>
+            <div id="loading" class="loading-message" style="display: none;">
+                <span class="spinner" aria-hidden="true"></span> Sedang memuat data...
+            </div>
+        </section>
+
+        <!-- ===== HALAMAN: LAPORAN ===== -->
+        <section id="page-laporan" class="app-page" data-page="laporan" aria-label="Hasil laporan">
+            <!-- AREA LAPORAN YANG AKAN DICETAK PDF -->
+            <div id="reportContainer" class="report-container">
+                <div class="empty-state">
+                    <div class="empty-state__icon" aria-hidden="true">
+                        <i class="fas fa-file-lines"></i>
+                    </div>
+                    <h3>Belum ada laporan</h3>
+                    <p>Buka halaman Beranda, pilih nomor lot, lalu klik &ldquo;Tampilkan Laporan&rdquo;.</p>
+                    <button type="button" class="btn btn-primary btn-sm" data-goto="beranda">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Buat Laporan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HALAMAN: BANTUAN ===== -->
+        <section id="page-bantuan" class="app-page no-print" data-page="bantuan" aria-label="Bantuan dan panduan">
+            <div class="card help-card">
+                <h3 class="card-title"><i class="fas fa-circle-question" aria-hidden="true"></i> Cara Menggunakan</h3>
+                <ol class="help-steps">
+                    <li>
+                        <span class="help-steps__num">1</span>
+                        <div>
+                            <strong>Buka Beranda</strong>
+                            <p>Masukkan nomor lot (0&ndash;39) pada kolom yang tersedia.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="help-steps__num">2</span>
+                        <div>
+                            <strong>Tampilkan Laporan</strong>
+                            <p>Tekkan tombol &ldquo;Tampilkan Laporan&rdquo; atau tekan Enter di kolom lot. Laporan akan muncul di halaman Laporan.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="help-steps__num">3</span>
+                        <div>
+                            <strong>Export PDF</strong>
+                            <p>Tekkan tombol &ldquo;Export PDF&rdquo; untuk memuat laporan terbaru sekaligus membuka dialog cetak/simpan PDF.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card help-card">
+                <h3 class="card-title"><i class="fas fa-database" aria-hidden="true"></i> Tentang Data</h3>
+                <ul class="help-list">
+                    <li><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i> Rekap Iuran: IPL, Kas RT, Takziyah, Lain-lain, Denda KB, dan Kas per lot.</li>
+                    <li><i class="fas fa-table" aria-hidden="true"></i> Rekapitulasi Iuran per Periode secara otomatis.</li>
+                    <li><i class="fas fa-money-bill-wave" aria-hidden="true"></i> Laporan Kas Jeruk 2 (pemasukan, pengeluaran, saldo).</li>
+                    <li><i class="fas fa-cloud" aria-hidden="true"></i> Data diambil langsung dari sumber data resmi (Google Sheets).</li>
+                </ul>
+            </div>
+
+            <p class="app-version">
+                <i class="far fa-building" aria-hidden="true"></i>
+                laporan-bulanan &middot; <a href="https://github.com/ipanutomo/laporan-bulanan.git" target="_blank" rel="noopener">Sumber kode</a>
+            </p>
+        </section>
+    </main>
+
+    <!-- ===== BOTTOM NAVIGATION ===== -->
+    <nav class="bottom-nav no-print" aria-label="Navigasi utama">
+        <button type="button" class="bottom-nav__item active" data-page-target="beranda" aria-current="page">
+            <span class="bottom-nav__icon"><i class="fas fa-house" aria-hidden="true"></i></span>
+            <span class="bottom-nav__label">Beranda</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-page-target="laporan" aria-current="false">
+            <span class="bottom-nav__icon"><i class="fas fa-file-invoice" aria-hidden="true"></i></span>
+            <span class="bottom-nav__label">Laporan</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-page-target="bantuan" aria-current="false">
+            <span class="bottom-nav__icon"><i class="fas fa-circle-question" aria-hidden="true"></i></span>
+            <span class="bottom-nav__label">Bantuan</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
