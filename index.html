@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563EB">
+  <title>Batch Iuran Jeruk 2 | Sistem Manajemen Iuran</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-lemon"></i>
+        </div>
+        <div class="brand-text">
+          <h1>Batch Iuran Jeruk 2</h1>
+          <p>Sistem Manajemen Iuran</p>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <i class="fas fa-circle online"></i>
+        <span>Aktif</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="app-content">
+
+    <!-- ===== Halaman: Beranda ===== -->
+    <section id="page-beranda" class="page active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <p class="hero-hello">Halo, Warga Jeruk 2 👋</p>
+          <p class="hero-date" id="todayDate">—</p>
+        </div>
+        <div class="hero-icon">
+          <i class="fas fa-lemon"></i>
+        </div>
+      </div>
+
+      <h3 class="section-title">Ringkasan Iuran</h3>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-icon summary-icon-blue"><i class="fas fa-coins"></i></span>
+          <p class="summary-label">Total IPL</p>
+          <p class="summary-value" id="sumIpl">–</p>
+        </div>
+        <div class="summary-card">
+          <span class="summary-icon summary-icon-green"><i class="fas fa-piggy-bank"></i></span>
+          <p class="summary-label">Total Kas</p>
+          <p class="summary-value" id="sumKas">–</p>
+        </div>
+        <div class="summary-card summary-card-wide">
+          <span class="summary-icon summary-icon-navy"><i class="fas fa-wallet"></i></span>
+          <p class="summary-label">Total Keseluruhan</p>
+          <p class="summary-value" id="sumTotal">–</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">Aksi Cepat</h3>
+      <div class="quick-actions">
+        <button class="quick-card" data-goto="iuran">
+          <span class="quick-icon"><i class="fas fa-receipt"></i></span>
+          <span class="quick-text">
+            <strong>Data Iuran</strong>
+            <small>Lihat riwayat transaksi</small>
+          </span>
+          <i class="fas fa-chevron-right quick-arrow"></i>
+        </button>
+        <button class="quick-card" data-goto="dashboard">
+          <span class="quick-icon quick-icon-alt"><i class="fas fa-chart-line"></i></span>
+          <span class="quick-text">
+            <strong>Dashboard</strong>
+            <small>Statistik & laporan</small>
+          </span>
+          <i class="fas fa-chevron-right quick-arrow"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Halaman: Data Iuran ===== -->
+    <section id="page-iuran" class="page">
+      <div class="content-header">
+        <h2>Data Iuran Warga</h2>
+        <div class="actions">
+          <button class="btn btn-primary refresh-btn" type="button">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <i class="fas fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" placeholder="Cari data iuran..." autocomplete="off" aria-label="Cari data iuran">
+      </div>
+
+      <div id="error" class="error-state"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <div id="loading" class="loading-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Memuat data...</span>
+          </div>
+
+          <div class="table-responsive">
+            <table id="dataTable" class="modern-table">
+              <!-- Data akan diisi oleh JavaScript -->
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Halaman: Dashboard (Link Eksternal) ===== -->
+    <section id="page-dashboard" class="page">
+      <div class="content-header">
+        <h2>Dashboard & Laporan</h2>
+      </div>
+
+      <p class="page-desc">Tautan resmi laporan Batch Iuran Jeruk 2. Ketuk untuk membuka di tab baru.</p>
+
+      <div class="link-list">
+        <a href="https://lookerstudio.google.com/reporting/82060d91-404a-4bb0-9f2b-d83bf3712377" target="_blank" rel="noopener" class="link-card">
+          <span class="link-icon link-icon-blue"><i class="fas fa-chart-line"></i></span>
+          <span class="link-text">
+            <strong>Dashboard Iuran</strong>
+            <small>Statistik iuran warga</small>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+        <a href="https://lookerstudio.google.com/reporting/58d8c581-7b7a-42c4-942f-d7cf7d3e907c" target="_blank" rel="noopener" class="link-card">
+          <span class="link-icon link-icon-green"><i class="fas fa-wallet"></i></span>
+          <span class="link-text">
+            <strong>Dashboard Kas Gang</strong>
+            <small>Arus kas lingkungan</small>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+        <a href="https://detail-iuran.netlify.app/" target="_blank" rel="noopener" class="link-card">
+          <span class="link-icon link-icon-orange"><i class="fas fa-receipt"></i></span>
+          <span class="link-text">
+            <strong>Detail Iuran</strong>
+            <small>Rincian transaksi per warga</small>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+        <a href="https://kas-jeruk2.pages.dev/" target="_blank" rel="noopener" class="link-card">
+          <span class="link-icon link-icon-navy"><i class="fas fa-piggy-bank"></i></span>
+          <span class="link-text">
+            <strong>Laporan Kas Gang</strong>
+            <small>Laporan kas lengkap</small>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-item active" data-page="beranda" aria-selected="true" type="button">
+      <i class="fas fa-house"></i>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-item" data-page="iuran" aria-selected="false" type="button">
+      <i class="fas fa-table-list"></i>
+      <span>Data Iuran</span>
+    </button>
+    <button class="nav-item" data-page="dashboard" aria-selected="false" type="button">
+      <i class="fas fa-chart-line"></i>
+      <span>Dashboard</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
